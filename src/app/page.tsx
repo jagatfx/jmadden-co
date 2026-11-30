@@ -5,6 +5,8 @@ import { Lineage } from "@/components/lineage";
 import { Poster } from "@/components/poster";
 import { Receiver } from "@/components/receiver";
 import { SectionLabel } from "@/components/site-chrome";
+import { CRITICAL_LINE, CRITICAL_LINE_VIDEOS } from "@/content/critical-line";
+import { STREAM_HOST } from "@/content/last-signal-stream";
 import { notes } from "@/content/notes";
 import { getProject } from "@/content/projects";
 import { formatDate } from "@/lib/format";
@@ -106,6 +108,38 @@ export default function Home() {
             </Link>
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-24 sm:px-8">
+        <SectionLabel>Also playing · music</SectionLabel>
+        <Link
+          href="/work/critical-line"
+          className="group grid items-center gap-8 rounded-3xl bg-night p-6 text-paper sm:p-10 lg:grid-cols-[7fr_5fr]"
+        >
+          <div className="relative aspect-video overflow-hidden rounded-2xl border-2 border-phosphor/60 shadow-[8px_8px_0_var(--plum)] transition-transform group-hover:-rotate-1">
+            {/* eslint-disable-next-line @next/next/no-img-element -- Stream serves its own sized thumbnail */}
+            <img
+              src={`https://${STREAM_HOST}/${CRITICAL_LINE_VIDEOS.explainer}/thumbnails/thumbnail.jpg?time=54s&height=540`}
+              alt="The Critical Line score: a glowing hexagonal star of notes beside the zeta zeros, a chord map and a prime staircase"
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+            <span className="absolute right-4 bottom-4 rounded-full bg-phosphor px-3 py-1 font-mono text-[11px] tracking-wider text-ink uppercase">
+              ▶ Two videos
+            </span>
+          </div>
+          <div>
+            <h2 className="font-display text-5xl leading-none tracking-tight group-hover:italic sm:text-6xl">
+              {CRITICAL_LINE.title}
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-paper/80">
+              {CRITICAL_LINE.hook}
+            </p>
+            <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-phosphor px-5 py-2.5 font-medium text-ink">
+              Listen, then see the math <span aria-hidden>→</span>
+            </span>
+          </div>
+        </Link>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pt-24 sm:px-8">
